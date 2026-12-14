@@ -56,9 +56,11 @@ y=Cx+G_2\,\dot V,
 \tag{1}
 $$
 with state $x\in\mathbb{R}^n$, input $u\in\mathbb{R}^m$ and one output
-$y\in\mathbb{R}$, driven by two independent Brownian motions: $W$ is the
-process noise and $V$ the measurement noise. With $G_1=0$ and $G_2=0$ it is the
-deterministic system $\dot x=Ax+Bu$, $y=Cx$.
+$y\in\mathbb{R}$, driven by two independent standard Brownian motions of any
+dimensions: $W$ is the process noise and $V$ the measurement noise. The
+constant matrices $A,B,C,G_1,G_2$ have the fitting sizes; in particular $C$
+and $G_2$ are rows. With $G_1=0$ and $G_2=0$ it is the deterministic system
+$\dot x=Ax+Bu$, $y=Cx$.
 
 Let $D$ denote the derivative in $t$ in the sense of distributions, so that
 $\dot W=DW$ and $\dot V=DV$ are white noises. Since the noise is additive, (1)
@@ -122,8 +124,8 @@ $Q/P=C(sI-A)^{-1}B$ is the transfer function. The coefficients $b_j$ are rows
 of length $m$.
 
 Three things are worth noticing. First, the state has disappeared, and with it
-the choice of coordinates: $P$ and $Q$ do not change when $x$ is replaced by
-$Sx$. Second, observability is what makes the order of the input/output
+the choice of coordinates: $P$ and $Q$ do not change under an invertible
+linear change of coordinates of the state. Second, observability is what makes the order of the input/output
 equation equal to the dimension of the state; without it the output satisfies
 an equation of lower order and uniqueness is lost. Third, the two noises come
 out differently: the process noise is filtered by $C\operatorname{adj}(DI-A)$,
@@ -138,7 +140,7 @@ $P(D)$. Without noise, the elimination of the state is classical [2, Ch. 6].
 Pairing it with a test function moves the derivatives onto the test function
 and leaves Wiener integrals, so the Itô isometry and Parseval's identity give
 its covariance: for real test functions $\varphi,\psi$ with Fourier transforms
-$\hat\varphi,\hat\psi$,
+$\hat\varphi(\omega)=\int e^{-i\omega t}\varphi(t)\,dt$ and $\hat\psi$,
 $$
 \mathbb{E}\,\langle\epsilon,\varphi\rangle\langle\epsilon,\psi\rangle
 =\frac1{2\pi}\int_{\mathbb{R}}\overline{\hat\varphi(\omega)}\,\Phi_\epsilon(\omega)\,\hat\psi(\omega)\,d\omega,
@@ -148,20 +150,22 @@ $$
 \Phi_\epsilon(\omega)=F(i\omega)\,G_1G_1^\top F(i\omega)^*+|P(i\omega)|^2\,G_2G_2^\top
 $$
 and $F(s):=C\operatorname{adj}(sI-A)$. In the example,
-$\Phi_\epsilon(\omega)=g_1^2+g_2^2\,(a^2+\omega^2)$. With measurement noise the
-spectral density $\Phi_\epsilon$ is a polynomial of degree $2n$ in $\omega$:
-the noise in (3) is not white, and it grows at high frequencies. Moreover, the
-regressors $D^jy$ contain the same noise as the residual. So (3) is a
-regression in form, but ordinary least squares on it is not consistent; the
-theorem says what has to be estimated, not yet how.
+$\Phi_\epsilon(\omega)=g_1^2+g_2^2\,(a^2+\omega^2)$. With measurement noise,
+$G_2\neq0$, the spectral density $\Phi_\epsilon$ is a polynomial of degree $2n$
+in $\omega$: the noise in (3) is not white, and it grows at high frequencies.
+Moreover, the regressors $D^jy$ then contain the same noise as the residual.
+So with measurement noise (3) is a regression in form, but ordinary least
+squares on it is not consistent; the theorem says what has to be estimated,
+not yet how.
 
 
 ## 2. A table of models
 
 The table reads Theorem 1 on the usual model classes. The names are those of
 discrete-time system identification [7], where the shift takes the place of
-$D$; the first rows in continuous time are the CARMA processes [8]. The number
-in parentheses is the dimension of the state.
+$D$; the first rows in continuous time are the CARMA processes [8]. In the
+finite-dimensional rows the state has dimension $n$ (and $1$ for OU); the
+symbol $\infty$ marks an infinite-dimensional state.
 
 [![Table of linear models in three representations, state-space, input/output and regression: OU, AR, ARMA, ARIMA, ARX, ARMAX, OE and LTI systems, the stochastic heat, advection–diffusion–reaction and plate equations, the boundary-controlled wave, transport and heat equations, and the Matérn field](io_models.png)](io_models.png)
 
@@ -180,7 +184,7 @@ in parentheses is the dimension of the state.
 
 The assumptions in the footnote are observability, used in Theorem 1, and
 controllability, which Theorem 1 does not need; its role is explained in §6.
-The remaining rows have an infinite-dimensional state and are discussed in §7.
+The remaining rows are infinite-dimensional and are discussed in §7.
 
 
 ## 3. Proof of Theorem 1
@@ -218,9 +222,10 @@ $$
 This is a scalar differential equation of order $n$ with constant
 coefficients. Its solutions in the sense of distributions are smooth functions
 and form a space of dimension $n$ [2, §3.2]: with
-$Z:=\operatorname{col}(z,Dz,\dots,D^{n-1}z)$ and $A_P$ the companion matrix of
-$P$, the equation reads $DZ=A_PZ$, so $D\big(e^{-tA_P}Z\big)=0$ and
-$e^{-tA_P}Z$ is a constant vector. The free responses
+$\mathbf{z}:=\operatorname{col}(z,Dz,\dots,D^{n-1}z)$ and $A_P$ the companion
+matrix of $P$, the equation reads $D\mathbf{z}=A_P\mathbf{z}$, so
+$D\big(e^{-tA_P}\mathbf{z}\big)=0$ and $e^{-tA_P}\mathbf{z}$ is a constant
+vector. The free responses
 $t\mapsto Ce^{tA}x_0$, with $x_0\in\mathbb{R}^n$, belong to this space by (4):
 $$
 P(D)\,Ce^{tA}x_0=F(D)\,(DI-A)\,e^{tA}x_0=0 .
@@ -232,11 +237,13 @@ dimension $n$ is the whole space. Hence $z=Ce^{tA}x_0$ for some $x_0$, and
 $$
 y=C\big(\tilde x+e^{tA}x_0\big)+G_2\dot V
 $$
-is the output of the solution of (1) that starts at $x(0)=x_0$. Observability
-is used exactly here: without it, the free responses span a smaller space than
-the kernel of $P(D)$, and (ii) admits outputs that the system cannot produce.
-Note that $x_0$ is found path by path, so in general it is a random vector that
-depends on the noise on all of $(0,T)$.
+is the output of the solution of (1) that starts at $x(0)=x_0$. This is where
+observability enters the equivalence: without it, the free responses span a
+smaller space than the kernel of $P(D)$, and (ii) admits outputs that the
+system cannot produce. Note that $x_0$ is found path by path. For a random
+output it is a random vector, recovered linearly from finitely many pairings
+of $z$ with test functions, and in general it depends on the noise on all of
+$(0,T)$.
 
 **Uniqueness.** Take no noise and a smooth input. Differentiating $y=Cx$ along
 $\dot x=Ax+Bu$ gives
@@ -300,7 +307,7 @@ with $R=I$.
 
 > **Example (state space).** The deterministic system $\dot x=Ax+Bu$, $y=Cx$ is a latent variable representation of the behavior of $w=(y,u)$, with the state as latent variable:
 > $$ \begin{bmatrix}0&B\\1&0\end{bmatrix}\begin{bmatrix}y\\u\end{bmatrix}=\begin{bmatrix}DI-A\\C\end{bmatrix}x . $$
-> Theorem 1 gives a kernel representation of the same behavior: $[\,P(D)\ \ {-Q(D)}\,]\,w=0$.
+> If $(A,C)$ is observable, the same behavior has the kernel representation $[\,P(D)\ \ {-Q(D)}\,]\,w=0$ of Theorem 1; the example in §5.1 derives it again.
 
 In these terms, the three columns of the table in §2 are of two kinds.
 
@@ -364,8 +371,9 @@ $$
 \text{MA}\;=\;\text{controllable AR}\;\subsetneq\;\text{AR}\;=\;\text{ARMA}.
 $$
 For $N=1$ the theorem is due to Willems [1]. For general $N$ it is in Pillai
-and Shankar [3]: (a) is their Corollary 1, (b) their Proposition 2, and (c)
-their Theorems 2 and 3. The proofs in §5 follow theirs. Three examples show
+and Shankar [3]: (a) is their Corollary 1, the controllability in (b) is their
+Proposition 2, and (c) combines it with their Theorems 2 and 3. The proofs in
+§5 follow theirs. Three examples show
 what the theorem says and where it stops.
 
 - **A system that is not controllable.** The behavior of $\dot y=-y$ is
@@ -381,8 +389,8 @@ what the theorem says and where it stops.
 - **The signal space matters.** Among compactly supported smooth functions on
   $\mathbb{R}$, the image of $D$ is the set of functions with zero integral,
   and this is not the kernel of any differential operator: by Fact 3 below, a
-  nonzero operator has kernel $\{0\}$ there. So (a) and (b) fail for compactly
-  supported signals. They do hold for distributions in place of smooth
+  nonzero operator has kernel $\{0\}$ there. So (a) and the first half of (b)
+  fail for compactly supported signals. They do hold for distributions in place of smooth
   functions [3].
 
 
@@ -391,14 +399,14 @@ what the theorem says and where it stops.
 The analysis is concentrated in three facts about the signal space
 $\mathcal{E}$. Everything else is algebra over $\mathcal{A}$.
 
-> **Fact 1 (solvability).** Let $M$ be a matrix over $\mathcal{A}$ with $g$ rows, and let $f\in\mathcal{E}^g$. The equation $M(\partial)\,\ell=f$ has a solution $\ell$ if and only if $\sigma(\partial)f=0$ for every row $\sigma\in\mathcal{A}^g$ with $\sigma M=0$.
+> **Fact 1 (solvability).** Let $M$ be a matrix over $\mathcal{A}$ with $g$ rows, and let $f\in\mathcal{E}^g$. The equation $M(\partial)\,\ell=f$ has a solution $\ell$ if and only if $\eta(\partial)f=0$ for every row $\eta\in\mathcal{A}^g$ with $\eta M=0$.
 
 > **Fact 2 (the behavior determines the equations).** Let $\mathcal{B}=\ker R(\partial)$ and $p\in\mathcal{A}^k$. If $p(\partial)w=0$ for every $w\in\mathcal{B}$, then $p\in\mathbf{R}$.
 
 > **Fact 3 (no compactly supported solutions).** If $a\in\mathcal{A}$ is not zero and a compactly supported $f\in\mathcal{E}$ satisfies $a(\partial)f=0$, then $f=0$.
 
 In Facts 1 and 2 the converse is immediate: if $M(\partial)\ell=f$ and
-$\sigma M=0$, then $\sigma(\partial)f=(\sigma M)(\partial)\ell=0$, and every
+$\eta M=0$, then $\eta(\partial)f=(\eta M)(\partial)\ell=0$, and every
 $p\in\mathbf{R}$ vanishes on $\mathcal{B}$. Fact 1 says that these obvious
 compatibility conditions on $f$ are the only ones, and Fact 2 that the only
 equations satisfied by the whole behavior are consequences of the ones that
@@ -412,7 +420,7 @@ Shankar do: Fact 1 is the fundamental principle of Ehrenpreis and Palamodov
 every $N$.
 
 *Proof of Fact 3.* The Fourier transform
-$\hat f(\omega)=\int_{\mathbb{R}^N}f(\tau)\,e^{-i\langle\omega,\tau\rangle}\,d\tau$
+$\hat f(\omega)=\int_{\mathbb{R}^N}f(\zeta)\,e^{-i\langle\omega,\zeta\rangle}\,d\zeta$
 is a continuous function of $\omega\in\mathbb{R}^N$, and it turns
 $a(\partial)f=0$ into $a(i\omega)\,\hat f(\omega)=0$. The polynomial
 $\omega\mapsto a(i\omega)$ is not zero, so it cannot vanish on an open set.
@@ -425,14 +433,14 @@ $\blacksquare$
 $\mathcal{B}=\{w:\ R(\partial)w=M(\partial)\ell\ \text{for some }\ell\}$,
 where $R$ and $M$ have $g$ rows, and let
 $$
-\mathbf{S}:=\{\sigma\in\mathcal{A}^g:\ \sigma M=0\}
+\mathbf{S}:=\{\eta\in\mathcal{A}^g:\ \eta M=0\}
 $$
 be the module of relations between the rows of $M$. By Fact 1 with
 $f=R(\partial)w$,
 $$
 w\in\mathcal{B}
 \iff
-\sigma(\partial)\,R(\partial)\,w=0\ \text{ for all }\sigma\in\mathbf{S}.
+\eta(\partial)\,R(\partial)\,w=0\ \text{ for all }\eta\in\mathbf{S}.
 $$
 The ring $\mathcal{A}$ is Noetherian by Hilbert's basis theorem, so
 $\mathbf{S}$ is generated by finitely many rows. Stacking them in a matrix $S$
@@ -441,9 +449,9 @@ gives $\mathcal{B}=\ker\,(SR)(\partial)$. $\blacksquare$
 The recipe is therefore: multiply the equations by every combination that
 removes the latent variables.
 
-> **Example (eliminating the state).** In the state-space example of §4, a relation $(\sigma_1,\sigma_2)$ between the rows of $M=\begin{bmatrix}sI-A\\C\end{bmatrix}$ consists of a row $\sigma_1\in\mathcal{A}^n$ and a polynomial $\sigma_2$ with $\sigma_1(sI-A)+\sigma_2C=0$. One such relation is
+> **Example (eliminating the state).** In the state-space example of §4, a relation $(\eta_1,\eta_2)$ between the rows of $M=\begin{bmatrix}sI-A\\C\end{bmatrix}$ consists of a row $\eta_1\in\mathcal{A}^n$ and a polynomial $\eta_2$ with $\eta_1(sI-A)+\eta_2C=0$. One such relation is
 > $$ S=\big[\,{-C\operatorname{adj}(sI-A)}\quad \det(sI-A)\,\big]. $$
-> If $(A,C)$ is observable, then $\det(sI-A)$ and the entries of $C\operatorname{adj}(sI-A)$ have no common root, by the Hautus test, and every other relation is a multiple of $S$. Then
+> If $(A,C)$ is observable, every other relation is a polynomial multiple of $S$. Indeed, $M$ has rank $n$ over the field of fractions of $\mathcal{A}$, so its relations form a space of dimension one over that field, and every relation is $\tfrac{a}{b}\,S$ with coprime polynomials $a,b$; then $b$ divides every entry of $S$. These entries are, up to sign, the $n\times n$ minors of $M$, and observability means that $M(\lambda)$ has rank $n$ for every $\lambda\in\mathbb{C}$ (the Hautus test). So they have no common root, and $b$ is constant. Then
 > $$ S\begin{bmatrix}0&B\\1&0\end{bmatrix}=\big[\,P\quad {-Q}\,\big], $$
 > which is Theorem 1 without noise, for smooth signals on $\mathbb{R}$.
 >
@@ -475,15 +483,15 @@ other two implications close the circle.
 
 **Controllable ⇒ torsion-free.** Let $\mathcal{B}=\ker R(\partial)$ be
 controllable, and let $ap\in\mathbf{R}$ with $a\neq0$. Fix $w\in\mathcal{B}$
-and a point $\tau_0\in\mathbb{R}^N$. Patch $w$ on the ball
-$O_1=\{\tau:|\tau-\tau_0|<1\}$ with the zero trajectory on
-$O_2=\{\tau:|\tau-\tau_0|>2\}$: there is a $w_c\in\mathcal{B}$ that equals $w$
+and a point $\zeta_0\in\mathbb{R}^N$. Patch $w$ on the ball
+$O_1=\{\zeta:|\zeta-\zeta_0|<1\}$ with the zero trajectory on
+$O_2=\{\zeta:|\zeta-\zeta_0|>2\}$: there is a $w_c\in\mathcal{B}$ that equals $w$
 on $O_1$ and $0$ on $O_2$. Then $f:=p(\partial)w_c$ has compact support, and
 $$
 a(\partial)f=(ap)(\partial)\,w_c=0,
 $$
 because $ap\in\mathbf{R}$ and $w_c\in\mathcal{B}$. By Fact 3, $f=0$. On $O_1$
-this reads $p(\partial)w=0$, and $\tau_0$ was arbitrary, so $p(\partial)$
+this reads $p(\partial)w=0$, and $\zeta_0$ was arbitrary, so $p(\partial)$
 vanishes on all of $\mathcal{B}$. By Fact 2, $p\in\mathbf{R}$.
 
 **Torsion-free ⇒ image.** We first build the candidate image. Let $K$ be the
@@ -529,8 +537,8 @@ For ODEs the criterion in (c) becomes a rank test.
 
 *Proof.* By the Smith form (see the
 [appendix](#appendix-facts-1-and-2-for-odes)),
-$R=U\begin{bmatrix}\Delta&0\\0&0\end{bmatrix}Z$ with $U,Z$ unimodular and
-$\Delta=\operatorname{diag}(d_1,\dots,d_r)$. The map $p\mapsto pZ^{-1}$ is an
+$R=U\begin{bmatrix}\Gamma&0\\0&0\end{bmatrix}Z$ with $U,Z$ unimodular and
+$\Gamma=\operatorname{diag}(d_1,\dots,d_r)$. The map $p\mapsto pZ^{-1}$ is an
 isomorphism of $\mathcal{A}^k$ that sends $\mathbf{R}$ to the module generated
 by the rows $d_ie_i^\top$, so
 $$
@@ -542,16 +550,17 @@ rank of $R(\lambda)$ is the number of $d_i$ with $d_i(\lambda)\neq0$. It is
 constant if and only if no $d_i$ has a root. $\blacksquare$
 
 **Kalman controllability.** For $\dot x=Ax+Bu$ take $w=(x,u)$ and
-$R=[\,sI-A\ \ {-B}\,]$. Patching two trajectories of $(x,u)$ means steering a
-state to another one, so behavioral controllability is the usual
-controllability of $(A,B)$ [2, Ch. 5], and the corollary gives the Hautus
-test:
+$R=[\,sI-A\ \ {-B}\,]$. Patching a trajectory on $(-\infty,0)$ with another one
+on $(t_1,\infty)$ steers one state to another, so a controllable behavior is
+controllable in the sense of Kalman; the converse holds as well [2, Ch. 5].
+The corollary then gives the Hautus test:
 $$
 \operatorname{rank}\,[\,\lambda I-A\ \ \ B\,]=n\qquad\text{for all }\lambda\in\mathbb{C}.
 $$
 The torsion is visible when the test fails: there is a row $v^\top\neq0$ with
 $v^\top A=\lambda v^\top$ and $v^\top B=0$, and then $z=v^\top x$ satisfies
-$\dot z=\lambda z$ whatever the input does.
+$\dot z=\lambda z$ whatever the input does (if $\lambda$ is not real, $z$ is
+complex, and its real and imaginary parts obey a real equation of order two).
 
 **Input/output.** The kernel representation of Theorem 1 has a single row,
 $R=[\,P\ \ {-Q}\,]$, whose rank is constant if and only if $P$ and the entries
@@ -563,7 +572,7 @@ y=Q(D)\,\ell,\qquad u=P(D)\,\ell .
 $$
 This is the same condition as before. If $(A,C)$ is observable, the map
 $(x,u)\mapsto(Cx,u)$ sends the behavior of $(x,u)$ onto that of $(y,u)$, by
-Theorem 1. It has an inverse, which is also a differential operator: the state
+the example of §5.1. It has an inverse, which is also a differential operator: the state
 is recovered from $\operatorname{col}(y,\dots,D^{n-1}y)$ and the derivatives
 of $u$ through the inverse of $\mathcal{O}$, as in the proof of uniqueness.
 Differential operators are local, so both maps carry patched trajectories to
@@ -578,8 +587,8 @@ system has an image representation.
 
 ## 7. Beyond finite dimensions
 
-In the last rows of the table the state $x(t)$ is a function of a space
-variable $\xi$. Three different things happen there.
+In the last rows of the table the signals depend on a space variable $\xi$.
+Four different things happen there.
 
 **Fields: SHE, ADR, Plate.** The whole field $y(t,\xi)$ is observed, and the
 equation is a polynomial in $D$ and in the space derivatives; for the
@@ -588,7 +597,7 @@ setting of §4 with $N=1+d$ and
 $\mathcal{A}=\mathbb{R}[\partial_t,\partial_{\xi_1},\dots,\partial_{\xi_d}]$,
 and Theorem 2 applies as it stands. The window now contains space derivatives
 such as $\Delta y$, and it is still finite. A hidden part of the state can be
-eliminated as well. If the entries of $A$ and $B$ are polynomials in the space
+eliminated as well. If the entries of $A$, $B$ and $C$ are polynomials in the space
 derivatives, the identity
 $\operatorname{adj}(sI-A)\,(sI-A)=\det(sI-A)\,I$ still holds over
 $\mathcal{A}$, and the example of §5.1 can be repeated: on the whole space, the
@@ -613,17 +622,21 @@ at $\xi=0$ is the wave sent from $\xi=1$ one unit of time ago, plus what was
 there two units ago and has come back after a round trip.
 
 **Heat.** Here $P(s)=\sqrt{s}\,\sinh\sqrt{s}=\sum_{j\ge0}s^{j+1}/(2j+1)!$.
-Heat propagates at infinite speed, and $P$ is not a polynomial in $s$ and
-$e^{-s}$ either: there is no finite window, with or without shifts, and the
-regression column is empty. The reason is that the derivatives of the output
+Heat propagates at infinite speed, and there is no finite window, with or
+without shifts, so the regression column is empty. A finite window would make
+$P$ a ratio of two finite sums of terms $s^je^{-\tau s}$, and such a ratio
+grows like $s^je^{\alpha s}$ along the positive real axis, whereas
+$P(s)\sim\tfrac12\sqrt{s}\,e^{\sqrt{s}}$. The underlying reason is that the derivatives of the output
 are the Taylor coefficients of the hidden profile, formally
 $x(t,\xi)=\sum_{j\ge0}D^jy(t)\,\xi^{2j}/(2j)!$, and all of them are needed.
 
 **Matérn.** This field has no time variable: it solves
-$(\Delta-\kappa^2)\,y=\sigma\dot W$ in $\xi$ alone. It has a kernel
-representation and a regression, of $\Delta y$ on $y$, but no state-space
-form: the operator is elliptic, so there is no direction along which the
-equation can be solved as an evolution.
+$(\Delta-\kappa^2)\,y=\sigma\dot W$ in $\xi\in\mathbb{R}^d$ alone. It has a
+kernel representation and a regression, of $\Delta y$ on $y$. For $d\ge2$ it
+has no well-posed state-space form: the operator is elliptic, so the Cauchy
+problem is ill-posed in every direction, and no variable can play the role of
+time. For $d=1$ the equation is an ODE in $\xi$: it is the AR row with $n=2$
+and $P(s)=s^2-\kappa^2$, with $\xi$ in the place of time.
 
 
 ## References
@@ -652,9 +665,9 @@ equation can be solved as an evolution.
 Let $N=1$, so that $\mathcal{A}=\mathbb{R}[s]$ and $\mathcal{E}=C^\infty(\mathbb{R})$.
 Every matrix $M$ over $\mathbb{R}[s]$ has a *Smith form* [6, Ch. 6]:
 $$
-M=U\begin{bmatrix}\Delta&0\\0&0\end{bmatrix}Z,
+M=U\begin{bmatrix}\Gamma&0\\0&0\end{bmatrix}Z,
 \qquad
-\Delta=\operatorname{diag}(d_1,\dots,d_r),
+\Gamma=\operatorname{diag}(d_1,\dots,d_r),
 $$
 where the $d_i$ are nonzero polynomials and the square matrices $U$ and $Z$
 are *unimodular*: their inverses are again polynomial matrices. It is Gaussian
@@ -677,14 +690,14 @@ d_i(D)\,v_i=h_i\quad(i\le r),
 $$
 The first $r$ equations can always be solved for $v$, and then
 $\ell=Z^{-1}(D)v$. So $M(D)\ell=f$ has a solution if and only if $h_i=0$ for
-$i>r$, that is, $\sigma_i(D)f=0$, where $\sigma_i$ is row $i$ of $U^{-1}$.
-These rows satisfy $\sigma_iM=0$, because row $i$ of
-$U^{-1}M=\begin{bmatrix}\Delta&0\\0&0\end{bmatrix}Z$ is zero for $i>r$. Hence
-if $\sigma(D)f=0$ for every $\sigma$ with $\sigma M=0$, the equation has a
+$i>r$, that is, $\eta_i(D)f=0$, where $\eta_i$ is row $i$ of $U^{-1}$.
+These rows satisfy $\eta_iM=0$, because row $i$ of
+$U^{-1}M=\begin{bmatrix}\Gamma&0\\0&0\end{bmatrix}Z$ is zero for $i>r$. Hence
+if $\eta(D)f=0$ for every $\eta$ with $\eta M=0$, the equation has a
 solution. $\blacksquare$
 
 *Proof of Fact 2 for $N=1$.* Let $R$ have $g$ rows and write
-$R=U\begin{bmatrix}\Delta&0\\0&0\end{bmatrix}Z$. Then $w\in\ker R(D)$ if and
+$R=U\begin{bmatrix}\Gamma&0\\0&0\end{bmatrix}Z$. Then $w\in\ker R(D)$ if and
 only if $v:=Z(D)w$ satisfies $d_i(D)v_i=0$ for $i\le r$, with no condition on
 $v_i$ for $i>r$. Let $p(D)$ vanish on $\ker R(D)$ and put
 $\tilde p:=pZ^{-1}$, so that $\tilde p(D)v=p(D)w=0$ for all such $v$.
@@ -702,6 +715,6 @@ is larger. So $\rho_i=0$.
 Therefore $\tilde p=(c_1d_1,\dots,c_rd_r,0,\dots,0)$, and with
 $c:=(c_1,\dots,c_r,0,\dots,0)\in\mathcal{A}^g$,
 $$
-p=\tilde p\,Z=c\begin{bmatrix}\Delta&0\\0&0\end{bmatrix}Z=c\,U^{-1}R\in\mathbf{R}.
+p=\tilde p\,Z=c\begin{bmatrix}\Gamma&0\\0&0\end{bmatrix}Z=c\,U^{-1}R\in\mathbf{R}.
 \qquad\blacksquare
 $$
