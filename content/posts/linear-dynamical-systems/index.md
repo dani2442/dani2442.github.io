@@ -18,30 +18,17 @@ editPost:
     appendFilePath: true # to append file path to Edit link
 ---
 
-A linear dynamical system is usually introduced through a state-space model: a
-state $x$ that evolves as $\dot x=Ax+Bu$ under an input $u$, and an output
-$y=Cx$ that we measure. The state, however, is a modeling device. What an
-experiment records is the pair $(u,y)$, and many triples $(A,B,C)$ produce the
-same record: every change of coordinates in the state gives another one.
+Dynamical systems are everywhere in statistics (time series, state-space models), in control theory (linear systems, ODEs, PDEs) and in machine learning (Gaussian processes, recurrent neural networks, diffusion models). 
 
-This post is about the descriptions of a linear system that do not depend on
-that choice, and about the theorems that say that they describe the same
-object. It has two parts.
+The interesting thing is that every linear dynamical system can be described in 3 equivalent ways:
+1. As a state-space model. 
+2. As a polynomial differential equation between input and output.
+3. As a regression of the highest derivative of the output on the lower ones.
 
-1. **Three representations (§1–3).** A state-space model, a polynomial
-   differential equation between $u$ and $y$, and a regression of the highest
-   derivative of $y$ on the lower ones describe the same input–output pairs.
-   This remains true with process and measurement noise, and the noise that
-   comes out of the elimination of the state is explicit.
-2. **Kernel, image and latent variables (§4–6).** In the behavioral theory of
-   Willems, a system *is* its set of trajectories, and this set can be given as
-   the kernel of a differential operator, as its image, or with the help of
-   latent variables. Kernel and latent-variable representations describe the
-   same systems; image representations describe exactly the controllable ones.
+Each of these representations has its own advantages. For example, the state-space model is the one in which the system can be simulated, but it contains the state, which is not observed. 
+And the regression is linear in the unknown coefficients and can be fitted to data.
 
-The first part is finite-dimensional. The second is written for systems of
-PDEs as well, following Pillai and Shankar [3]; this is what the last rows of
-the table in §2 need, and §7 comes back to them.
+There are interesting synergies between the three representatiosns. For exampple, we say that (A,B) are controllable if and only if 
 
 
 ## 1. Three representations
