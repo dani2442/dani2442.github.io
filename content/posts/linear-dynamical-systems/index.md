@@ -18,7 +18,9 @@ editPost:
     appendFilePath: true # to append file path to Edit link
 ---
 
-Dynamical systems are everywhere in statistics and probability (time series, state-space models, Markov chains), in control theory (linear systems, ODEs, PDEs, SDEs) and in machine learning (Gaussian processes, recurrent neural networks, diffusion models). 
+![Two 3D plots seen from the same angle. Left, A x = b: a blue and an orange plane, one for each equation, meet in a black line, the solutions. Right, A(D) x = b: a particle moves along a closed curve in three dimensions, one of the solutions](linear_systems.gif)
+
+Dynamical systems are everywhere in statistics and probability (time series, state-space models, Markov chains), in machine learning (Gaussian processes, recurrent neural networks, diffusion models), and in control theory (linear systems, ODEs, PDEs, SDEs).
 
 In the 1980s, Jan Willems introduced the *behavioral theory* [1, 2, 9], which offers a way to study linear dynamical systems using the same tools as in  linear algebra.
 
@@ -121,9 +123,8 @@ coefficients, and we consider three ways of representing them.
 The signals $\ell$ are *latent variables*, such as the state of a state-space
 model. In an image representation they are free and parametrize the behavior.
 Kernel and image representations are the special cases $M=0$ and $R=I$ of a
-latent variable representation. Willems has other names for the three
-representations, AR, MA and ARMA, which do not mean the same as in the table;
-[Appendix B](#appendix-ar-ma-arma) compares them.
+latent variable representation. Willems [1] calls the three representations AR,
+MA and ARMA, but these names do not mean the same as in the table.
 
 We can now read the columns of the table in these terms, first without noise.
 The state-space model
@@ -605,21 +606,3 @@ $\operatorname{col}(C,CA,\dots,CA^{n-1})$ is invertible by observability. Differ
 trajectories to patched trajectories. Hence the behavior of $(y,u)$ is
 controllable if and only if that of $(x,u)$ is, that is, if and only if
 $(A,B)$ is controllable. $\blacksquare$
-
-
-## Appendix B: AR, MA and ARMA {#appendix-ar-ma-arma}
-
-Willems [1] calls the three representations of §1 *autoregressive* (AR),
-*moving average* (MA) and *autoregressive moving average* (ARMA): a kernel
-representation $R(\partial)w=0$ is AR, an image representation
-$w=M(\partial)\ell$ is MA, and a latent variable representation
-$R(\partial)w=M(\partial)\ell$ is ARMA. The names come from time series, with
-$\ell$ in the role of the driving noise. In these terms the theorem of §2 reads
-$$
-\text{MA}\;=\;\text{controllable AR}\;\subsetneq\;\text{AR}\;=\;\text{ARMA}.
-$$
-In the table of the introduction, the names of the rows are used in their
-time-series sense, which is different. The AR row there is driven by noise, a latent
-variable, so in Willems' sense it is ARMA. And the equality
-$\text{AR}=\text{ARMA}$ is about sets of trajectories, not about the laws of
-stochastic processes.
