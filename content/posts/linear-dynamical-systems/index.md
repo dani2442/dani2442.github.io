@@ -65,12 +65,11 @@ The three representations inform each other. For a state-space model with a stat
 
 ## 1. Behaviors and their representations
 
-In the behavioral approach of Willems [1, 2], a system is not a set of
-equations but the set of trajectories that the equations allow, its
-*behavior*, and the equations are only one way of representing it. There are
-no inputs and outputs to begin with: all the variables that the model is about
-are stacked in one signal $w$. For a model with input $u$ and output $y$,
-$w=(y,u)$.
+In the behavioral approach, a system is not a set of equations but the set of
+trajectories that the equations allow, its *behavior*, and the equations are
+only one way of representing it. There are no inputs and outputs to begin
+with: all the variables of the model are stacked in one signal $w$. For a
+model with input $u$ and output $y$, this is the column $w=(y,u)$.
 
 To cover ODEs and PDEs at once, let the signals be smooth functions of $N$
 independent variables $\zeta=(\zeta_1,\dots,\zeta_N)$, and let $\mathcal{A}$ be
@@ -80,21 +79,26 @@ $$
 \qquad
 \mathcal{A}:=\mathbb{R}[s_1,\dots,s_N].
 $$
-For $N=1$, $\zeta$ is time and $\mathcal{A}=\mathbb{R}[s]$; for a field on
-time and $d$ space variables, $N=1+d$. Replacing each $s_j$ by
+For $N=1$, $\zeta$ is time and $\mathcal{A}=\mathbb{R}[s]$; for a field that
+depends on time and on $d$ space variables, $N=1+d$. Replacing each $s_j$ by
 $\partial_j:=\partial/\partial\zeta_j$ turns a polynomial $a$ into a
 differential operator $a(\partial)$ with constant coefficients (for $N=1$,
-$\partial_1=D$), and a $g\times k$ *polynomial matrix* $R$ into an operator
-$R(\partial):\mathcal{E}^k\to\mathcal{E}^g$, with
-$(R(\partial)w)_i=\sum_jr_{ij}(\partial)\,w_j$. For instance,
-$R=[\,s^2+3s+1\ \ {-(s+2)}\,]$ gives $R(D)(y,u)=\ddot y+3\dot y+y-\dot u-2u$,
-and the solutions of $R(D)w=0$ form the behavior $\ker R(D)$.
+$\partial_1=D$), and a $g\times k$ *polynomial matrix* $R=(r_{ij})$ into an
+operator $R(\partial):\mathcal{E}^k\to\mathcal{E}^g$, with
+${(R(\partial)w)_i=\sum_jr_{ij}(\partial)\,w_j}$.
 
+For instance, take the equation of the introduction, with unknown $y$ and
+right-hand side $b=\dot u+2u$. With $w=(y,u)$, it reads $R(D)w=0$ for
+$$
+R=[\,s^2+3s+1\ \ \ {-(s+2)}\,],
+\qquad
+R(D)w=\ddot y+3\dot y+y-\dot u-2u,
+$$
+and its solutions form the behavior $\ker R(D)$.
 
-In general, a *behavior* is any subset $\mathcal{B}\subseteq\mathcal{E}^k$:
-the model is the set of trajectories it allows, and nothing more is required
-of it [1]. The behaviors of this post are the solution sets of linear PDEs
-with constant coefficients, and they can be represented in three ways.
+In general, a *behavior* is any subset $\mathcal{B}\subseteq\mathcal{E}^k$ [1].
+The behaviors of this post come from linear ODEs and PDEs with constant
+coefficients, and we consider three ways of representing them.
 
 > **Definition (representations).** A behavior $\mathcal{B}\subseteq\mathcal{E}^k$ has
 >
@@ -106,21 +110,35 @@ with constant coefficients, and they can be represented in three ways.
 
 The signals $\ell$ are *latent variables*, such as the state of a state-space
 model. In an image representation they are free and parametrize the behavior.
-Kernel and image representations are the latent variable representations with
-$M=0$ and with $R=I$.
+Kernel and image representations are the special cases $M=0$ and $R=I$ of a
+latent variable representation. Willems has other names for the three
+representations, AR, MA and ARMA, which do not mean the same as in the table;
+[Appendix B](#appendix-ar-ma-arma) compares them.
 
-In these terms, the state-space column of the table, without noise, is a
-latent variable representation of $w=(y,u)$, with the state as latent
-variable:
+We can now read the columns of the table in these terms, first without noise.
+The state-space model
+$$
+\dot x=Ax+Bu,\qquad y=Cx,
+$$
+with state $x(t)\in\mathbb{R}^n$, input $u(t)\in\mathbb{R}^m$ and one output
+$y(t)\in\mathbb{R}$, is a latent variable representation of $w=(y,u)$, with the
+state as latent variable:
 $$ \begin{bmatrix}0&B\\1&0\end{bmatrix}\begin{bmatrix}y\\u\end{bmatrix}=\begin{bmatrix}DI-A\\C\end{bmatrix}x . $$
-The input/output column $P(D)\,y=Q(D)\,u$ is a kernel representation with the
-single row $R=[\,P\ \ {-Q}\,]$, and the regression is the same row, normalized
-so that the coefficient of $D^ny$ is $1$. Eliminating the state gives this row
-when $(A,C)$ is observable (§3). The image column is empty in the rows without
-an input, because an image representation exists only for controllable systems
-(§2). The noise is left out of this classification: a white noise is one more
-latent variable, and a free noise can produce any pair $(y,u)$, so as a set of trajectories the
-noisy model says nothing; what it constrains is the law of $\epsilon$.
+The input/output form $P(D)\,y=Q(D)\,u$ is a kernel representation with the
+single row $R=[\,P\ \ {-Q}\,]$, and the regression is the same equation solved
+for $D^ny$. Eliminating the state leads from the first form to the second (§3).
+The image column is empty in the rows without an input, because those systems
+are not controllable (§2).
+
+Two features of the table are left out of this classification. The first is the
+noise. A noise that can be any signal is one more latent variable, and by
+choosing it we can produce any pair $(y,u)$, so as a set of trajectories the
+noisy model says nothing. What it constrains is the probability law of
+$\epsilon$. From here on there is no noise. The second is the Wave, Delay and
+Heat rows, where $P$ is not a polynomial but another entire function, such as
+$s\sinh s$. The theory below does not cover them. It does cover the other
+infinite-dimensional rows when they are posed on the whole space, with
+$\mathbb{C}$ in the place of $\mathbb{R}$ for the Schrödinger equation.
 
 
 ## 2. Controllability
@@ -131,15 +149,18 @@ alone.
 
 > **Definition (controllability).** A behavior $\mathcal{B}$ is *controllable* if any two of its trajectories can be patched together: for all $w_1,w_2\in\mathcal{B}$ and all open sets $O_1,O_2\subset\mathbb{R}^N$ with disjoint closures, there is a $w\in\mathcal{B}$ that equals $w_1$ on $O_1$ and $w_2$ on $O_2$.
 
-For $N=1$, take $O_1=(-\infty,0)$ and $O_2=(t_1,\infty)$: whatever the system
-did in the past, it can still be steered, after a transition of length $t_1$,
+For $N=1$, take $O_1=(-\infty,0)$ and $O_2=(t_1,\infty)$ with $t_1>0$: whatever
+the system did in the past, it can still be steered, after a transition of length $t_1$,
 onto any other of its trajectories. No state, input or output is mentioned.
 
-The criterion for controllability is algebraic. For $\mathcal{B}=\ker R(\partial)$,
-let $\mathbf{R}\subseteq\mathcal{A}^k$ be the module generated by the rows
-$r_i$ of $R$: the combinations $\sum_ic_ir_i$ with $c_i\in\mathcal{A}$, which
-are the equations that follow from $R(\partial)w=0$ by differentiating and
-adding. The quotient $\mathcal{A}^k/\mathbf{R}$ is *torsion-free* if
+The criterion for controllability is algebraic. We write the elements $p$ of
+$\mathcal{A}^k$ as rows, so that each of them gives a scalar equation
+$p(\partial)w=0$. For $\mathcal{B}=\ker R(\partial)$, let
+$\mathbf{R}\subseteq\mathcal{A}^k$ be the module generated by the rows $r_i$ of
+$R$, that is, the set of combinations $\sum_ic_ir_i$ with $c_i\in\mathcal{A}$.
+These are the equations that follow from $R(\partial)w=0$ by differentiating
+and taking linear combinations. The quotient $\mathcal{A}^k/\mathbf{R}$ is
+*torsion-free* if
 $$
 a\,p\in\mathbf{R}\ \text{ with }\ a\in\mathcal{A},\ a\neq0,\ p\in\mathcal{A}^k
 \quad\Longrightarrow\quad
@@ -147,7 +168,8 @@ p\in\mathbf{R}.
 $$
 If $ap\in\mathbf{R}$, then for every $w\in\mathcal{B}$ the signal
 $z:=p(\partial)w$ satisfies $a(\partial)z=0$: it evolves on its own, and
-nothing in the system can steer it. Torsion-free says that such a $z$ is zero on the whole behavior.
+nothing in the system can steer it. Torsion-free means that every such $z$ is
+zero on the whole behavior.
 
 > **Theorem (kernel, image, latent variables).** Let $\mathcal{B}\subseteq\mathcal{E}^k$ be a behavior.
 >
@@ -161,11 +183,12 @@ In short, as classes of behaviors,
 $$
 \text{image}\;=\;\text{controllable kernel}\;\subsetneq\;\text{kernel}\;=\;\text{latent variable}.
 $$
-For $N=1$ the theorem is due to Willems [1], and for general $N$ to Pillai and
-Shankar [3]; the proofs are in [Appendix A](#appendix-a-proofs). Two examples:
+For $N=1$ the theorem is due to Willems ([1] in discrete time, [2] for ODEs),
+and for general $N$ to Oberst [4] and to Pillai and Shankar [3]; the proofs are
+in [Appendix A](#appendix-a-proofs). Two examples:
 
 - **A system that is not controllable.** The behavior of $\dot y=-y$ is
-  $\ker(D+1)=\{ce^{-t}:c\in\mathbb{R}\}$. The past of a trajectory determines
+  ${\ker(D+1)=\{ce^{-t}:c\in\mathbb{R}\}}$. The past of a trajectory determines
   its future, so there is nothing to patch, and indeed $\mathcal{A}/(s+1)$ is
   not torsion-free: take $p=1$ and $a=s+1$. This behavior has no image
   representation, so the inclusion above is strict.
@@ -173,24 +196,33 @@ Shankar [3]; the proofs are in [Appendix A](#appendix-a-proofs). Two examples:
   curl if and only if it is a gradient, and zero divergence if and only if it
   is a curl: $\ker(\operatorname{curl})=\operatorname{im}(\operatorname{grad})$
   and $\ker(\operatorname{div})=\operatorname{im}(\operatorname{curl})$. These
-  are instances of (c), and the potentials are the latent variables.
+  are instances of (c), and the scalar and vector potentials are the latent
+  variables.
 
-The proofs of (a) and (b) are constructive. The proof of (a) multiplies the
-equations $R(\partial)w=M(\partial)\ell$ by every combination that removes the
-latent variables. These combinations are the rows $\eta$ with $\eta M=0$, the
+The proofs are constructive. For (a), we multiply the equations
+$R(\partial)w=M(\partial)\ell$ by every combination that removes the latent
+variables. These combinations are the rows $\eta$ with $\eta M=0$, the
 *relations* between the rows of $M$. They form a module with finitely many
 generators, and stacking the generators in a matrix $S$ gives the kernel
-representation $\mathcal{B}=\ker\,(SR)(\partial)$. The proof of (b) cuts and
-pastes the latent variables of an image representation with a smooth step.
-They are free, so the constraints on $w$ take care of themselves.
+representation $\mathcal{B}=\ker\,(SR)(\partial)$. For (b), we cut and paste the
+latent variables of an image representation with a smooth step. They are free,
+so the result is again a trajectory. For (c), we proceed as in linear algebra
+and take as columns of $M$ a basis of the null space of $R$, computed with
+rational functions and then cleared of denominators. The image of $M(\partial)$
+is always contained in $\mathcal{B}$, and it is all of $\mathcal{B}$ when the
+quotient is torsion-free.
 
 
 ## 3. Back to state space
 
-For ODEs, $N=1$, the theorem can be read on a state-space model
-$\dot x=Ax+Bu$, $y=Cx$, with state $x\in\mathbb{R}^n$, input
-$u\in\mathbb{R}^m$ and one output $y\in\mathbb{R}$. First, the input/output
-equation is what elimination produces.
+For ODEs, $N=1$, we can apply the theorem to the state-space model
+$\dot x=Ax+Bu$, $y=Cx$ of §1. We need two classical notions. The pair $(A,B)$ is
+*controllable* if the input can steer the state from any value to any other.
+The pair $(A,C)$ is *observable* if $u$ and $y$ determine the state or,
+equivalently, if the $n\times n$ matrix
+$\operatorname{col}(C,CA,\dots,CA^{n-1})$ is invertible.
+
+First, the input/output equation is what elimination produces.
 
 > **Proposition (eliminating the state).** Let $(A,C)$ be observable, and let
 > $$ P(s):=\det(sI-A),\qquad Q(s):=C\operatorname{adj}(sI-A)\,B. $$
@@ -199,33 +231,41 @@ equation is what elimination produces.
 Here $\operatorname{adj}$ is the adjugate matrix, so that
 $Q/P=C(sI-A)^{-1}B$ is the transfer function.
 
-For ODEs, the torsion-free criterion of (c) becomes a rank test.
+Second, for ODEs the torsion-free criterion of (c) becomes a rank test.
 
 > **Corollary (rank test).** Let $N=1$. The behavior $\ker R(D)$ is controllable if and only if the rank of the complex matrix $R(\lambda)$ is the same for all $\lambda\in\mathbb{C}$.
 
-**Kalman controllability.** For $\dot x=Ax+Bu$ take $w=(x,u)$ and
-$R=[\,sI-A\ \ {-B}\,]$. Patching a trajectory on $(-\infty,0)$ with another one
-on $(t_1,\infty)$ steers one state to another, so a controllable behavior is
-controllable in the sense of Kalman; the converse holds as well [2, Ch. 5].
-The corollary then gives the Hautus test:
+**Kalman controllability.** We now have two notions of controllability: the one
+of §2, for behaviors, and the classical one for the pair $(A,B)$, due to Kalman.
+They agree. For $\dot x=Ax+Bu$ take $w=(x,u)$ and $R=[\,sI-A\ \ {-B}\,]$.
+Patching a trajectory on $(-\infty,0)$ with another one on $(t_1,\infty)$ steers
+one state to another, so if the behavior is controllable, then so is $(A,B)$;
+the converse holds as well [2, Ch. 5]. The rank of $R(\lambda)$ is $n$ whenever
+$\lambda$ is not an eigenvalue of $A$, so by the corollary $(A,B)$ is
+controllable if and only if
 $$
-\operatorname{rank}\,[\,\lambda I-A\ \ \ B\,]=n\qquad\text{for all }\lambda\in\mathbb{C}.
+\operatorname{rank}\,[\,\lambda I-A\ \ \ B\,]=n\qquad\text{for all }\lambda\in\mathbb{C},
 $$
+which is the *Hautus test*.
 The torsion is visible when the test fails: there is a row $v^\top\neq0$ with
 $v^\top A=\lambda v^\top$ and $v^\top B=0$, and then $z=v^\top x$ satisfies
 $\dot z=\lambda z$ whatever the input does (if $\lambda$ is not real, $z$ is
 complex, and its real and imaginary parts obey a real equation of order two).
 
-**Input/output.** The same test on the single row $[\,P\ \ {-Q}\,]$ of the
-proposition gives the claim of the introduction.
+**Input/output.** The rank test on the single row $[\,P\ \ {-Q}\,]$ of the
+proposition tells us when a state-space model has an image representation.
 
 > **Corollary (coprimeness).** Let $(A,C)$ be observable. Then $(A,B)$ is controllable if and only if $P$ and the entries of $Q$ have no common root. In that case the behavior of $(y,u)$ has an image representation; with one input, it is
 > $$ y=Q(D)\,\ell,\qquad u=P(D)\,\ell . $$
 
-This explains the two assumptions under the table. Observability makes the
-order of the input/output equation equal to $n$. Controllability makes $P$ and
-$Q$ coprime, so that the transfer function $Q/P$ has no cancellations and the
-system has an image representation.
+In the example of §1, $P=s^2+3s+1$ and $Q=s+2$. The only root of $Q$ is $-2$, and
+$P(-2)=-1\neq0$, so the system is controllable, and its trajectories are
+$y=\dot\ell+2\ell$, $u=\ddot\ell+3\dot\ell+\ell$ for an arbitrary smooth $\ell$.
+
+This also explains the assumptions in the second note of the table.
+Observability makes the order of the input/output equation equal to $n$.
+Controllability makes $P$ and $Q$ coprime, so that the transfer function $Q/P$
+has no cancellations and the system has an image representation.
 
 <!-- 
 ## 4. Beyond finite dimensions
@@ -282,6 +322,16 @@ time. For $d=1$ the equation is an ODE in $\xi$: it is the AR row with $n=2$
 and $P(s)=s^2-\kappa^2$, with $\xi$ in the place of time.
  -->
 
+## Conclusion
+
+Let us go back to the analogy of the introduction. Like a subspace, the behavior
+of a linear system with constant coefficients can always be written as a kernel,
+even if the model we start from contains latent variables such as the state.
+Writing it as an image requires something more, controllability, and for a
+state-space model this is the classical condition of Kalman. In linear algebra
+we never see this condition, because the coefficients form a field, and over a
+field every quotient is torsion-free.
+
 ## References
 
 [1] J. C. Willems. Paradigms and puzzles in the theory of dynamical systems. *IEEE Transactions on Automatic Control* **36** (1991) 259–294.
@@ -300,15 +350,14 @@ and $P(s)=s^2-\kappa^2$, with $\xi$ in the place of time.
 
 [8] P. J. Brockwell. Continuous-time ARMA processes. In *Stochastic Processes: Theory and Methods*, Handbook of Statistics **19**, Elsevier, 2001, 249–276.
 
-[9] R. Guidorzi. Canonical structures in the identification of multivariable systems. *Automatica* **11** (1975) 361–374.
+[9] J. C. Willems. From time series to linear system—Part I. Finite dimensional linear time invariant systems. *Automatica* **22** (1986) 561–580.
 
 
 ## Appendix A: Proofs {#appendix-a-proofs}
 
-The proofs follow Pillai and Shankar [3]: (a) is their Corollary 1, the
-controllability in (b) is their Proposition 2, and (c) combines it with their
-Theorems 2 and 3. The analysis is concentrated in three facts about the signal
-space $\mathcal{E}$. Everything else is algebra over $\mathcal{A}$.
+The proofs follow Pillai and Shankar [3]. The analysis is concentrated in three
+facts about the signal space $\mathcal{E}$. Everything else is algebra over
+$\mathcal{A}$.
 
 ### A.1 Three facts about smooth signals {#a1-three-facts}
 
@@ -316,11 +365,12 @@ space $\mathcal{E}$. Everything else is algebra over $\mathcal{A}$.
 
 > **Fact 2 (the behavior determines the equations).** Let $\mathcal{B}=\ker R(\partial)$ and $p\in\mathcal{A}^k$. If $p(\partial)w=0$ for every $w\in\mathcal{B}$, then $p\in\mathbf{R}$.
 
-> **Fact 3 (no compactly supported solutions).** If $a\in\mathcal{A}$ is not zero and a compactly supported $f\in\mathcal{E}$ satisfies $a(\partial)f=0$, then $f=0$.
+> **Fact 3 (no nonzero compactly supported solutions).** If $a\in\mathcal{A}$ is not zero and a compactly supported $f\in\mathcal{E}$ satisfies $a(\partial)f=0$, then $f=0$.
 
-In Facts 1 and 2 the converse is immediate: if $M(\partial)\ell=f$ and
-$\eta M=0$, then $\eta(\partial)f=(\eta M)(\partial)\ell=0$, and every
-$p\in\mathbf{R}$ vanishes on $\mathcal{B}$. Fact 1 says that these obvious
+One direction of Fact 1 and the converse of Fact 2 are immediate: if
+$M(\partial)\ell=f$ and $\eta M=0$, then
+$\eta(\partial)f=(\eta M)(\partial)\ell=0$, and if $p\in\mathbf{R}$, then
+$p(\partial)w=0$ for every $w\in\mathcal{B}$. Fact 1 says that these obvious
 compatibility conditions on $f$ are the only ones, and Fact 2 that the only
 equations satisfied by the whole behavior are consequences of the ones that
 define it.
@@ -329,14 +379,14 @@ For $N=1$, Facts 1 and 2 follow from the Smith normal form of a polynomial
 matrix, and they are proved in [§A.2](#a2-facts-1-and-2-for-odes).
 For $N\ge2$ they are deep theorems, which we take for granted, as Pillai and
 Shankar do: Fact 1 is the fundamental principle of Ehrenpreis and Palamodov
-[5, Theorem 7.6.13] and Fact 2 is due to Oberst [4]. Fact 3 is elementary for
+[5, §7.6], and Fact 2 is due to Oberst [4]. Fact 3 is elementary for
 every $N$.
 
 *Proof of Fact 3.* The Fourier transform
 $\hat f(\omega)=\int_{\mathbb{R}^N}f(\zeta)\,e^{-i\langle\omega,\zeta\rangle}\,d\zeta$
 is a continuous function of $\omega\in\mathbb{R}^N$, and it turns
 $a(\partial)f=0$ into $a(i\omega)\,\hat f(\omega)=0$. The polynomial
-$\omega\mapsto a(i\omega)$ is not zero, so it cannot vanish on an open set.
+$\omega\mapsto a(i\omega)$ is not zero, so it cannot vanish on a nonempty open set.
 Hence $\hat f$ vanishes on a dense set, so everywhere, and $f=0$.
 $\blacksquare$
 
@@ -358,7 +408,7 @@ M=U\begin{bmatrix}\Gamma&0\\0&0\end{bmatrix}Z,
 $$
 where the $d_i$ are nonzero polynomials and the square matrices $U$ and $Z$
 are *unimodular*: their inverses are again polynomial matrices. It is Gaussian
-elimination with the Euclidean algorithm in the place of division: row and
+elimination with the Euclidean algorithm in place of division: row and
 column operations bring an entry of least degree to the corner and clear its
 row and its column. We use it together with two elementary facts.
 
@@ -505,7 +555,7 @@ relations form a space of dimension one over that field, and every relation is
 $\tfrac{a}{b}\,S$ with coprime polynomials $a,b$; then $b$ divides every entry
 of $S$. These entries are, up to sign, the $n\times n$ minors of $M$, and
 observability means that $M(\lambda)$ has rank $n$ for every
-$\lambda\in\mathbb{C}$ (the Hautus test). So they have no common root, and $b$
+$\lambda\in\mathbb{C}$ (the Hautus test for observability). So they have no common root, and $b$
 is constant. By the proof of (a), the behavior of $(y,u)$ is the kernel of
 $$
 SR=\big[\,P\quad {-Q}\,\big].
@@ -516,7 +566,7 @@ $$
 $R=U\begin{bmatrix}\Gamma&0\\0&0\end{bmatrix}Z$ with $U,Z$ unimodular and
 $\Gamma=\operatorname{diag}(d_1,\dots,d_r)$. The map $p\mapsto pZ^{-1}$ is an
 isomorphism of $\mathcal{A}^k$ that sends $\mathbf{R}$ to the module generated
-by the rows $d_ie_i^\top$, so
+by the rows $d_ie_i^\top$, $i\le r$, where $e_i$ is the $i$th unit vector, so
 $$
 \mathcal{A}^k/\mathbf{R}\;\cong\;\mathcal{A}/(d_1)\oplus\dots\oplus\mathcal{A}/(d_r)\oplus\mathcal{A}^{k-r},
 $$
@@ -541,8 +591,7 @@ D^jy=CA^jx+\sum_{i<j}CA^{j-1-i}B\,D^iu,\qquad j\ge0,
 $$
 and for $j<n$ these equations determine $x$ from
 $\operatorname{col}(y,\dots,D^{n-1}y)$ and the derivatives of $u$, because
-$\mathcal{O}=\operatorname{col}(C,CA,\dots,CA^{n-1})$ is invertible by
-observability. Differential operators are local, so both maps carry patched
+$\operatorname{col}(C,CA,\dots,CA^{n-1})$ is invertible by observability. Differential operators are local, so both maps carry patched
 trajectories to patched trajectories. Hence the behavior of $(y,u)$ is
 controllable if and only if that of $(x,u)$ is, that is, if and only if
 $(A,B)$ is controllable. $\blacksquare$
@@ -559,8 +608,8 @@ $\ell$ in the role of the driving noise. In these terms the theorem of §2 reads
 $$
 \text{MA}\;=\;\text{controllable AR}\;\subsetneq\;\text{AR}\;=\;\text{ARMA}.
 $$
-These are not the names of the rows of the table in the introduction, which
-are the time-series ones. The AR row there is driven by noise, a latent
+In the table of the introduction, the names of the rows are used in their
+time-series sense, which is different. The AR row there is driven by noise, a latent
 variable, so in Willems' sense it is ARMA. And the equality
 $\text{AR}=\text{ARMA}$ is about sets of trajectories, not about the laws of
 stochastic processes.
