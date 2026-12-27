@@ -1,11 +1,11 @@
 ---
-title: "Unifying theory of Linear Dynamical Systems"
-date: 2026-12-14
+title: "A Unifying Theory of Linear Dynamical Systems"
+date: 2026-12-27
 tags: ["control theory", "system identification", "behavioral systems theory", "stochastic differential equations"]
 categories: ["control theory"]
 author: "Daniel López Montero"
 showToc: true
-draft: true
+draft: false
 description: "A linear system can be written using three equivalent representations."
 ShowWordCount: false
 ShowReadingTime: true
@@ -20,26 +20,36 @@ editPost:
 
 Dynamical systems are everywhere in statistics and probability (time series, state-space models, Markov chains), in control theory (linear systems, ODEs, PDEs, SDEs) and in machine learning (Gaussian processes, recurrent neural networks, diffusion models). 
 
-In the 1990s, Jan Willems introduced the Behavioral theory, which offers a way to study linear dynamical systems using the same tools as in standard linear algebra.
+In the 1980s, Jan Willems introduced the *behavioral theory* [1, 2, 9], which offers a way to study linear dynamical systems using the same tools as in standard linear algebra.
 
 For instance, in linear algebra, we may consider a system of equations
 $$ Ax=b, $$
-where the entries of $A$ and $b$ are real numbers and the unknown $x$ is a vector. 
+where the entries of $A$ and $b$ are real numbers and the unknown $x$ is a vector.
 Now consider the following dynamical system
 $$ \ddot x+3\dot x+x=b, $$
 where the unknown $x$ is a function of time. We can interpret this as a system of differential equations written as
-$$ A(D)\,x=b,\qquad A(D)=D^2+3D+1\in\mathbb{R}[D]. $$
-where $D$ is the differentiation operator. And again, this is a linear equation and the solutions form a vector space. The only difference is that the entries of the matrix are now polynomials in $D$ instead of real numbers. 
+$$ A(D)\,x=b,\qquad A(D)=D^2+3D+1\in\mathbb{R}[D], $$
+where $D$ is the differentiation operator. Again, this is a linear equation, and the solutions form an affine space. The only difference is that the entries of the matrix are now polynomials in $D$ instead of real numbers.
 
 A very useful application of this analogy is to describe the solutions. As in linear algebra, there are two ways:
-- **Implicitly**, by the equations they satisfy: this is the natural form for system identification, where we observe trajectories and fit the coefficients of the equations.
-- **explicitly**, when the system is underdetermined, we express the solutions in terms of a free signal: this is the natural form for generating trajectories, since every choice of the signal gives a valid one. 
-<!-- The implicit form always exists, but the explicit one exists only for *controllable* systems (§2). -->
 
-The following table shows a list of popular linear dynamical systems: finite and inifnite-dimensional and stochastic and deterministic, fully and partially observed systems, discrete and continuous-time systems.
+- **implicitly**, by the equations they satisfy: this is the natural form for system identification, where we observe trajectories and fit the coefficients of the equations;
+- **explicitly**, when the system is underdetermined, in terms of a free signal: this is the natural form for generating trajectories, since every choice of the signal gives a valid one.
 
+In linear algebra both descriptions always exist. However, the analogy breaks for dynamical systems, because we cannot divide by a polynomial in $D$ as we divide by a number, i.e., the implicit form always exists, but the explicit one exists only for *controllable* systems. This is one of the main results that we will discuss.
+
+The following table lists popular linear dynamical systems: finite- and infinite-dimensional, deterministic and stochastic, fully and partially observed, discrete and continuous time.
 
 [![Table of linear models in four representations, state-space, input/output, regression and image: OU, AR, ARX, ARMA, ARMAX, ARIMA, Markov chain, OE and LTI systems, the stochastic heat, Schrödinger, advection–diffusion–reaction and plate equations, the boundary-controlled wave, transport and heat equations, and the Matérn field](io_image_models.png)](io_image_models.png)
+<!-- 
+Each row is one model, written in the four forms at the top of the table:
+
+- **State space.** A state $x$ evolves in time, driven by an input $u$, which we can choose, and by a noise $\dot W$. In general the state is hidden, and we only observe the output $y$, possibly with a measurement noise $\dot V$.
+- **Input/output.** The state is eliminated, and the equation $P(D)\,y=Q(D)\,u+\epsilon$, with polynomials $P$ and $Q$, relates $y$ directly to $u$ (in three of the last rows $P$ is not a polynomial; see §1). The term $\epsilon$ collects the noise.
+- **Regression.** This is the same equation, solved for the highest derivative of $y$. It is linear in the unknown coefficients $\Theta$, and the regressors $\mathcal{W}(u,y)$ are the other derivatives of $u$ and $y$ in the equation, so this is the form to fit to data.
+- **Image.** This is the explicit form: $\operatorname{col}(y,u)=M(D)\,\ell+\bar\epsilon$ gives both $y$ and $u$ in terms of a free signal $\ell$. Here $\operatorname{col}$ stacks its arguments in a column, $M$ is a matrix of polynomials, and $\bar\epsilon$ is again a noise term.
+
+The other symbols are explained in the notes at the bottom of the table. The rest of the post explains how these forms are related and when each of them exists: §1 introduces behaviors and their representations, §2 states the main theorem, and §3 goes back to state space. The proofs are in [Appendix A](#appendix-a-proofs). -->
 
 <!-- In this post I want to give a unified view of linear dynamical systems. Every linear dynamical system with constant coefficients can be described in three equivalent ways:
 1. As a state-space model.
