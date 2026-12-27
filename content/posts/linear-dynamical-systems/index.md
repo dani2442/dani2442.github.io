@@ -20,7 +20,7 @@ editPost:
 
 ![Two 3D plots seen from the same angle. Left, A x = b: a blue and an orange plane, one for each equation, meet in a black line, the solutions. Right, A(D) x = b: a particle moves along a closed curve in three dimensions, one of the solutions](linear_systems.gif)
 
-Dynamical systems are everywhere in statistics and probability (time series, state-space models, Markov chains), in machine learning (Gaussian processes, recurrent neural networks, diffusion models), and in control theory (linear systems, ODEs, PDEs, SDEs).
+Dynamical systems are everywhere: in physics (the heat, wave and Schrödinger equations), in statistics and probability (time series, Markov chains, stochastic differential equations), in machine learning (state-space models, recurrent neural networks, diffusion models), and in control theory (systems with inputs and outputs, governed by ODEs or PDEs).
 
 In the 1980s, Jan Willems introduced the *behavioral theory* [1, 2, 9], which offers a way to study linear dynamical systems using the same tools as in  linear algebra.
 
